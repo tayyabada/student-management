@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Management</title>
+<style>body{font-family:system-ui;max-width:720px;margin:auto;padding:1rem}section{border-top:1px solid #ccc}input,select,button{padding:.4rem;margin:.2rem}</style>
+<h1>Student Management System</h1>
+{% for m in get_flashed_messages() %}<p><b>{{m}}</b></p>{% endfor %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<section><h2>Students</h2>
+<form method="post" action="/students">{{token}}<input name="name" placeholder="Name" required><input name="roll" placeholder="Roll no" required><button>Add</button></form>
+<ul>{% for s in students %}<li>{{s.roll}} - {{s.name}}
+<form method="post" action="/students/{{s.id}}/delete" style="display:inline">{{token}}<button>Delete</button></form></li>{% endfor %}</ul></section>
+<section><h2>Courses</h2>
+<form method="post" action="/courses">{{token}}<input name="code" placeholder="Code" required><input name="title" placeholder="Title" required><button>Add</button></form>
+<ul>{% for c in courses %}<li>{{c.code}} - {{c.title}}</li>{% endfor %}</ul></section>
+<section><h2>Enrollments</h2>
+<form method="post" action="/enrollments">{{token}}
+<select name="student_id">{% for s in students %}<option value="{{s.id}}">{{s.name}}</option>{% endfor %}</select>
+<select name="course_id">{% for c in courses %}<option value="{{c.id}}">{{c.code}}</option>{% endfor %}</select><button>Enroll</button></form>
+<ul>{% for e in enrollments %}<li>{{e.name}} - {{e.code}}</li>{% endfor %}</ul></section>
+<footer>Version: {{version}}</footer>
