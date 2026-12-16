@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Management</title>
 <style>body{font-family:system-ui;max-width:720px;margin:auto;padding:1rem}section{border-top:1px solid #ccc}input,select,button{padding:.4rem;margin:.2rem}</style>
-<h1>Student Management System</h1>
+<h1>Student Management Portal</h1>
 {% for m in get_flashed_messages() %}<p><b>{{m}}</b></p>{% endfor %}
 {% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
 <section><h2>Students</h2>
